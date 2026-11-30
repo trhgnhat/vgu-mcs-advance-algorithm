@@ -6,30 +6,31 @@ Build a regional microgrid routing model that meets electricity demand at minimu
 
 ## Status
 
-Stages 1 and 2 are implemented. Stage 1 validates and evaluates a supplied
+Stages 1-3 are implemented. Stage 1 validates and evaluates a supplied
 fixed-balance flow. Stage 2 finds maximum flow with Ford-Fulkerson or
-Edmonds-Karp and returns an equal-capacity cut certificate. Neither stage
-optimizes routing cost.
+Edmonds-Karp and returns an equal-capacity cut certificate. Stage 3 finds an
+exact minimum-cost flow for its documented nonnegative-cost, zero-lower-bound
+subset using successive shortest paths.
 
 ## Stage Table of Contents
 
-| Stage | Topic | Status |
-|---|---|---|
-| 00 | [Repository Foundation and Agent Guardrails](docs/stage_00_repository_foundation.md) | ✅ Finished |
-| 01 | [Problem Definition and Validation](docs/stage_01_problem_definition.md) | ✅ Finished |
-| 02 | [Maximum-Flow Foundations](docs/stage_02_maximum_flow_foundations.md) ([proof notes](docs/stage_02_proof_notes.md)) | ✅ Finished |
-| 03 | First Classical Minimum-Cost-Flow Solver (Successive Shortest Paths) | (pending) |
-| 04 | Second Classical Minimum-Cost-Flow Solver | (pending) |
-| 05 | Simplified Minimum-Ratio-Cycle Method | (pending) |
-| 06 | Paper 1 Proof Outline and Engine Checkpoint | (pending) |
-| 07 | Solver Benchmarking and Scaling | (pending) |
-| 08 | GIS Data and Regional Microgrid Model | (pending) |
-| 09 | PostGIS Spatial Indexing and Baseline Comparison | (pending) |
-| 10 | Geospatial Representation and Demand/Capacity Estimation | (pending) |
-| 11 | Integrated Optimizer and Outage Rerouting | (pending) |
-| 12 | Technical Paper, Reproducibility, and Defense Preparation | (pending) |
+| Stage | Topic | Status | Implementer |
+|---|---|---|---|
+| 00 | [Repository Foundation and Agent Guardrails](docs/stage_00_repository_foundation.md) | ✅ Finished | — |
+| 01 | [Problem Definition and Validation](docs/stage_01_problem_definition.md) | ✅ Finished | Nhat Truong |
+| 02 | [Maximum-Flow Foundations](docs/stage_02_maximum_flow_foundations.md) ([proof notes](docs/stage_02_proof_notes.md)) | ✅ Finished | Nhat Truong |
+| 03 | [First Classical Minimum-Cost-Flow Solver (Successive Shortest Paths)](docs/stage_03_successive_shortest_paths.md) | ✅ Finished | Nhat Truong |
+| 04 | Second Classical Minimum-Cost-Flow Solver | (pending) | — |
+| 05 | Simplified Minimum-Ratio-Cycle Method | (pending) | — |
+| 06 | Paper 1 Proof Outline and Engine Checkpoint | (pending) | — |
+| 07 | Solver Benchmarking and Scaling | (pending) | — |
+| 08 | GIS Data and Regional Microgrid Model | (pending) | — |
+| 09 | PostGIS Spatial Indexing and Baseline Comparison | (pending) | — |
+| 10 | Geospatial Representation and Demand/Capacity Estimation | (pending) | — |
+| 11 | Integrated Optimizer and Outage Rerouting | (pending) | — |
+| 12 | Technical Paper, Reproducibility, and Defense Preparation | (pending) | — |
 
-Stages 03-12 are roadmap targets, not approved implementation contracts. Define
+Stages 04-12 are roadmap targets, not approved implementation contracts. Define
 and review each stage specification before implementation. The detailed roadmap
 is available in [Project Roadmap](docs/PROJECT_ROADMAP.md).
 
@@ -69,7 +70,7 @@ python -m pip install -e .
 python -m pip install -r requirements-dev.txt
 ```
 
-Stage 1 and Stage 2 runtime code use only the Python standard library. The
+Stages 1-3 runtime code use only the Python standard library. The
 development requirements install `pytest`.
 
 ## Stage 1 Usage
@@ -123,6 +124,33 @@ python -m renewable_routing.stage2 \
 Use `--algorithm edmonds-karp` for BFS path selection. Stage 2 starts from zero
 flow and supports only zero node balances, zero lower capacities, and zero
 costs. It rejects unsupported fields instead of ignoring them.
+
+## Stage 3 Usage
+
+Run the manually traceable feasible, infeasible, and unsupported SSP cases:
+
+```bash
+python examples/stage3/run_cases.py
+```
+
+Use the solver from Python:
+
+```python
+from renewable_routing.io import load_network
+from renewable_routing.successive_shortest_paths import (
+    solve_successive_shortest_path,
+)
+
+network = load_network("examples/stage3/alternative_routes.json")
+result = solve_successive_shortest_path(network)
+print(result.flow, result.total_cost)
+```
+
+Stage 3 supports integer balances and capacities, multiple supplies and
+demands, parallel and opposite-direction edges, zero lower capacities, and
+nonnegative original edge costs. It raises `InfeasibleFlowError` rather than
+returning partial delivery. Negative original costs and positive lower
+capacities are rejected by this solver without changing Stage 1 validation.
 
 ## Study Materials
 

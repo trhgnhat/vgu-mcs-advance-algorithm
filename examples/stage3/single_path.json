@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {"id": "source", "balance": 4},
+    {"id": "city", "balance": -4}
+  ],
+  "edges": [
+    {
+      "id": "line",
+      "source": "source",
+      "target": "city",
+      "capacity": 4,
+      "unit_cost": 3
+    }
+  ]
+}

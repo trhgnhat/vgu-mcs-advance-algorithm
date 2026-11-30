@@ -6,7 +6,10 @@
 > **Implementation target:** Python 3.10; package `renewable_routing`  
 > **Status:** Planning and recall document, not evidence of completed implementation.
 
-Stages 00-02 preserve the sequence already established in our discussions and documents. Stages 03-12 below are a **proposed decomposition of the remaining assignment**, created in response to the request for a complete roadmap. They are not the lecturer's stage numbering and are not finalized implementation contracts.
+Stages 00-03 preserve the sequence established in the repository's stage
+contracts. Stages 04-12 below are a **proposed decomposition of the remaining
+assignment**. They are not the lecturer's stage numbering and are not finalized
+implementation contracts.
 
 This roadmap does not override Stage 00, change existing APIs, or authorize implementation of all stages. Write and review each missing stage specification before implementing it. Do not create placeholder modules or all future stage files merely because they are listed here.
 
@@ -70,9 +73,10 @@ This snapshot describes what has been supplied or discussed in this conversation
 | Stage 01 discussion | Covered problem definition; five short defense questions were supplied. |
 | Stage 02 discussion | Covered residual networks, reverse edges, augmentation, Ford-Fulkerson, Edmonds-Karp, and the relevant proof/lecture locations. |
 | Stage 02 implementation specification | Supplied at `docs/stage_02_maximum_flow_foundations.md`; implementation and proof notes are present. |
-| Stages 03-12 | Proposed roadmap only. Detailed specifications remain to be written. |
+| Stage 03 | Successive shortest path implementation and specification are present; use its verification evidence for actual results. |
+| Stages 04-12 | Proposed roadmap only. Detailed specifications remain to be written. |
 | Standard Stage Execution addition to `AGENTS.md` | Proposed in discussion. Whether it has been merged into the user's repository is unverified. |
-| Code and test execution | Stages 01-02 have implementation and test evidence; use the latest implementation handoff for exact commands and results. No benchmark evidence is claimed. |
+| Code and test execution | Stages 01-03 have implementation and test evidence; use each stage's evidence and latest handoff for exact commands and results. No benchmark evidence is claimed. |
 
 Before resuming work, inspect current files and evidence. A source file being present is different from its behavior being tested.
 
@@ -85,7 +89,7 @@ These rows define high-level targets. API choices, solver assumptions, fixture v
 | **00** | Repository foundation | Apply shared structure, conventions, agent instructions, workflows, and guardrails. Bootstrap documentation links and `.gitignore` only. | Correct policy/agent files, working relative links, reviewed changes, and no application implementation added under Stage 00. |
 | **01** | Problem definition and validation | Represent a fixed-balance flow network, validate a caller-supplied candidate, and calculate its cost. Add the specified JSON fixtures, CLI, and tests. | T01-T22 requirements covered; expected costs 9, 15, and 20; invalid candidates rejected; no solver or optimality claim. |
 | **02** | Maximum-flow foundations | Implement residual arcs, flow updates, Ford-Fulkerson, and Edmonds-Karp under a separate, explicit maximum-flow contract. | Rerouting example, capacity/conservation tests, and maximum-flow/minimum-cut agreement. Does not count as either required minimum-cost solver. |
-| **03** | First classical minimum-cost-flow solver | Proposed first method: successive shortest paths. Define the supported problem, initialization, cost handling, and result contract before implementation. Begin reference-solver checking here. | Student implementation with feasible, minimum-cost results on the approved small cases; independent reference agreement; supported and rejected cases documented. |
+| **03** | First classical minimum-cost-flow solver | Successive shortest paths with Dijkstra, node potentials, paired cost-aware residual arcs, and a super-source/super-sink transformation. | Student implementation with feasible, minimum-cost results on approved small cases; an independent exhaustive small-instance oracle; supported and rejected cases documented. |
 | **04** | Second classical minimum-cost-flow solver | Select a different classical method, such as cost scaling or network simplex, and implement it under a compatible result contract. Method choice remains open. | A genuinely distinct second implementation, shared correctness tests, and agreement with an independent reference on supported instances. |
 | **05** | Simplified minimum-ratio-cycle method | Define the simplified ratio, allowed residual cycles, initial feasible flow, update amount, stopping rule, and small-graph scope. Implement cycle-based cost improvement. | Traceable cost-reducing updates, feasibility preservation, a correctness/termination argument for the stated variant, and reference-checked optimal small-graph results. |
 | **06** | Paper 1 proof outline and engine checkpoint | Explain the paper's reduction to repeated approximate minimum-ratio-cycle problems and distinguish it from Stage 05. Assemble the engine checkpoint evidence. | Paper-specific proof outline with source locations; two classical methods plus the simplified cycle method; correctness results against a reference. Targets the 10% checkpoint. |
@@ -98,7 +102,8 @@ These rows define high-level targets. API choices, solver assumptions, fixture v
 
 ### Notes on the proposed sequence
 
-- Stage 03's successive-shortest-path choice is a proposed starting point, not a choice already implemented or mandated by the lecturer.
+- Stage 03's successive-shortest-path choice is a repository implementation
+  decision, not a method mandated by the lecturer.
 - Choose and specify the Stage 04 method before coding; do not count two variants of the same algorithm as two distinct methods without explicit justification and approval.
 - Tests start with each implementation. Stage 06 consolidates evidence; it is not the first time correctness is checked.
 - The argument for the simplified method in Stage 05 and the paper's reduction in Stage 06 are separate obligations. One does not substitute for the other.
@@ -145,6 +150,7 @@ These links assume this file is saved in `docs/` and the previously supplied fil
 | [Stage 01](stage_01_problem_definition.md) | Detailed first implementation contract. |
 | [Stage 02](stage_02_maximum_flow_foundations.md) | Maximum-flow contract, residual updates, solvers, fixtures, CLI, and acceptance tests. |
 | [Stage 02 proof notes](stage_02_proof_notes.md) | Feasibility, progress, termination, cut optimality, and Edmonds-Karp arguments. |
+| [Stage 03](stage_03_successive_shortest_paths.md) | SSP contract, supported subset, residual costs, node potentials, proof, complexity, and evidence. |
 | [Project roadmap](PROJECT_ROADMAP.md) | Stage list, summaries, deliverable mapping, and document index. |
 | [Project recall prompt](PROJECT_RECALL_PROMPT.md) | Context handoff to paste into a new conversation or agent task. |
 
@@ -159,7 +165,7 @@ docs/
   stage_01_problem_definition.md            [existing specification]
   stage_02_maximum_flow_foundations.md       [implemented specification]
   stage_02_proof_notes.md                    [implemented proof notes]
-  stage_03_successive_shortest_paths.md      [proposed]
+  stage_03_successive_shortest_paths.md      [implemented specification]
   stage_04_second_classical_min_cost_flow.md [proposed; method undecided]
   stage_05_minimum_ratio_cycle_canceling.md  [proposed]
   stage_06_paper1_proof_and_checkpoint.md    [proposed]
@@ -219,7 +225,7 @@ Stage 00 defines the reusable workflows `inspect-stage`, `implement-stage`, `ver
 This is a recall summary. The detailed Stage 01 specification remains authoritative.
 
 - Use Python 3.10-compatible code and `src/renewable_routing/`.
-- Stage 01 and Stage 02 runtime code use only the standard library; `pytest` is the test dependency. Later dependencies require a stage-specific reason and declaration.
+- Stages 01-03 runtime code use only the standard library; `pytest` is the test dependency. Later dependencies require a stage-specific reason and declaration.
 - Use frozen `Node`, `Edge`, and `FlowNetwork` dataclasses. Keep candidate flows separate and keyed by unique edge IDs.
 - Use `outflow - inflow = Node.balance`: positive is required supply, negative is required consumption, zero is transit/inactive.
 - Required balances sum to zero, but this does not establish that a feasible flow exists.
@@ -238,10 +244,9 @@ Preserve unrelated work. Do not silently change policy, public contracts, schema
 
 | Decision | Resolve by |
 |---|---|
-| Stage 03 solver initialization, negative-cost handling, and supported lower bounds | Before Stage 03 implementation. |
 | Stage 04 method: cost scaling, network simplex, or another justified classical method | Before Stage 04 specification is finalized. |
 | Definition and computation of the simplified minimum-ratio cycle and its correctness assumptions | Before Stage 05 implementation. |
-| Independent reference solver, adapters, and approved dependencies | Start of solver validation, no later than Stage 03. |
+| Independent external reference solver, adapters, and approved dependencies | Before the Stage 06 engine checkpoint; Stage 03 currently uses a test-only exhaustive oracle. |
 | Benchmark graph families, capacity/cost ranges, repetitions, and timeout policy | Before Stage 07 measurements. |
 | Region, geographic units, GIS layers, physical unit convention, and data permissions | Review availability early; finalize the Stage 08 contract. |
 | Spatial-query distance metric, coordinate system, radius boundaries, and baseline | Before Stage 09 experiments. |
