@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {"id": "source", "balance": 3},
+    {"id": "junction", "balance": 0},
+    {"id": "city", "balance": -3}
+  ],
+  "edges": [
+    {
+      "id": "source_junction",
+      "source": "source",
+      "target": "junction",
+      "capacity": 3,
+      "unit_cost": 0
+    },
+    {
+      "id": "junction_city",
+      "source": "junction",
+      "target": "city",
+      "capacity": 3,
+      "unit_cost": 0
+    }
+  ]
+}

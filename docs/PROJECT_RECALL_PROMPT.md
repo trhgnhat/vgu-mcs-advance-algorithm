@@ -58,8 +58,8 @@ STAGE ROADMAP
 00 Repository foundation, conventions, workflows, and guardrails.
 01 Problem definition, candidate validation, and cost evaluation; no solver.
 02 Residual networks, Ford-Fulkerson, Edmonds-Karp, and max-flow/min-cut tests.
-03 First classical minimum-cost-flow solver; proposed method: successive
-   shortest paths. Begin independent reference checking here.
+03 First classical minimum-cost-flow solver: successive shortest paths with
+   paired cost residual arcs, Dijkstra potentials, and exact balances.
 04 Second distinct classical minimum-cost-flow solver; method undecided
    (for example, cost scaling or network simplex).
 05 Simplified minimum-ratio-cycle-driven cycle canceling on small graphs.
@@ -73,20 +73,20 @@ STAGE ROADMAP
    handling when full demand cannot be served.
 12 Technical paper, reproducibility, and live-defense preparation.
 
-Stages 00-02 preserve the established sequence. Stages 03-12 are a proposed
+Stages 00-03 preserve the established sequence. Stages 04-12 are a proposed
 work breakdown, not finalized implementation specifications. Do not implement
 from this outline alone. Define/review missing contracts first.
 
 KNOWN STATUS AT THIS HANDOFF
-README.md, AGENTS.md, and the Stage 00-02 specifications are present. Stage 01
-candidate validation/evaluation and Stage 02 maximum-flow foundations are
-implemented. The latest Stage 02 handoff verified 74 tests on Python 3.10.22,
-the documented Stage 1 and Stage 2 commands, the Stage 2 demonstration, and an
-expected CLI domain failure. No commit, benchmark, or later-stage experiment is
-claimed. Reinspect current code and evidence when resuming.
+README.md, AGENTS.md, and the Stage 00-03 specifications are present. Stage 01
+candidate validation/evaluation, Stage 02 maximum-flow foundations, and Stage
+03 successive shortest paths are implemented. The latest Stage 03 handoff
+verified 100 tests and all 10 Stage 3 demonstration outcomes on Python 3.10.22.
+No external reference-solver comparison, commit, benchmark, or later-stage
+experiment is claimed. Reinspect current code and evidence when resuming.
 
 EXISTING IMPLEMENTATION CONTRACT
-Target Python 3.10; package src/renewable_routing/. Stage 01 and Stage 02
+Target Python 3.10; package src/renewable_routing/. Stages 01-03
 runtime code use only the standard library; tests use pytest. Later
 dependencies require an approved stage-specific reason.
 
@@ -117,6 +117,14 @@ BFS. Both return validated equal-capacity cut certificates. Do not force
 maximum-flow source/sink amounts to meet Stage 01 fixed balances, and do not
 claim that these algorithms optimize cost.
 
+Stage 03 uses MinimumCostFlowResult and InfeasibleFlowError. It supports
+integer fixed balances and capacities, zero lower capacities, nonnegative
+original costs, multiple supplies/demands, parallel/opposite edges, and zero
+demand. It uses private super terminals, exact paired residual arcs, Dijkstra
+with node potentials, and Stage 01 final-flow validation. Negative original
+costs and positive lower capacities are rejected. Its time bound is
+O(F * M log H), which is pseudo-polynomial in required flow F.
+
 PERMANENT GUARDRAILS
 Use the Stage 00 workflows: inspect-stage, implement-stage, verify-contract,
 design-tests, debug-regression, review-handoff. They are documented recipes,
@@ -142,6 +150,8 @@ SUPPLIED STUDY MATERIALS
 
 Stage 01 reading pointers: Lecture 7 PDF pages 123-124; Paper 1 PDF pages 2-3.
 Stage 02 reading pointers: Lecture 7 PDF pages 128-142 and 150-155.
+Stage 03 reading pointers: Paper 1 PDF page 2 and Section 3.2 on PDF page 9;
+Lecture 7 PDF pages 128-142 for residual-network foundations only.
 Use PDF viewer pages, distinguish printed slide numbers, and reopen actual
 sources before explaining source-specific content. Do not fetch the papers
 online. If a source is inaccessible, say so and do not invent its contents.
