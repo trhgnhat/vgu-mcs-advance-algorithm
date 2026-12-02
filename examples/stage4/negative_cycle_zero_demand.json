@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    {"id": "a", "balance": 0},
+    {"id": "b", "balance": 0}
+  ],
+  "edges": [
+    {"id": "a_b", "source": "a", "target": "b", "capacity": 2, "unit_cost": -3},
+    {"id": "b_a", "source": "b", "target": "a", "capacity": 5, "unit_cost": 1}
+  ]
+}

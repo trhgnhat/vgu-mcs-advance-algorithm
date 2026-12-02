@@ -6,11 +6,13 @@ Build a regional microgrid routing model that meets electricity demand at minimu
 
 ## Status
 
-Stages 1-3 are implemented. Stage 1 validates and evaluates a supplied
+Stages 1-4 are implemented. Stage 1 validates and evaluates a supplied
 fixed-balance flow. Stage 2 finds maximum flow with Ford-Fulkerson or
 Edmonds-Karp and returns an equal-capacity cut certificate. Stage 3 finds an
 exact minimum-cost flow for its documented nonnegative-cost, zero-lower-bound
-subset using successive shortest paths.
+subset using successive shortest paths. Stage 4 finds an exact minimum-cost
+flow with two-phase Network Simplex, including negative edge costs, and
+returns node potentials as an optimality certificate.
 
 ## Stage Table of Contents
 
@@ -20,7 +22,7 @@ subset using successive shortest paths.
 | 01 | [Problem Definition and Validation](docs/stage_01_problem_definition.md) | ✅ Finished | Nhat Truong |
 | 02 | [Maximum-Flow Foundations](docs/stage_02_maximum_flow_foundations.md) ([proof notes](docs/stage_02_proof_notes.md)) | ✅ Finished | Nhat Truong |
 | 03 | [First Classical Minimum-Cost-Flow Solver (Successive Shortest Paths)](docs/stage_03_successive_shortest_paths.md) | ✅ Finished | Nhat Truong |
-| 04 | Second Classical Minimum-Cost-Flow Solver | (pending) | — |
+| 04 | [Second Classical Minimum-Cost-Flow Solver (Network Simplex)](docs/stage_04_network_simplex.md) | ✅ Implemented | — |
 | 05 | Simplified Minimum-Ratio-Cycle Method | (pending) | — |
 | 06 | Paper 1 Proof Outline and Engine Checkpoint | (pending) | — |
 | 07 | Solver Benchmarking and Scaling | (pending) | — |
@@ -30,7 +32,7 @@ subset using successive shortest paths.
 | 11 | Integrated Optimizer and Outage Rerouting | (pending) | — |
 | 12 | Technical Paper, Reproducibility, and Defense Preparation | (pending) | — |
 
-Stages 04-12 are roadmap targets, not approved implementation contracts. Define
+Stages 05-12 are roadmap targets, not approved implementation contracts. Define
 and review each stage specification before implementation. The detailed roadmap
 is available in [Project Roadmap](docs/PROJECT_ROADMAP.md).
 
@@ -70,7 +72,7 @@ python -m pip install -e .
 python -m pip install -r requirements-dev.txt
 ```
 
-Stages 1-3 runtime code use only the Python standard library. The
+Stages 1-4 runtime code use only the Python standard library. The
 development requirements install `pytest`.
 
 ## Stage 1 Usage
@@ -151,6 +153,31 @@ demands, parallel and opposite-direction edges, zero lower capacities, and
 nonnegative original edge costs. It raises `InfeasibleFlowError` rather than
 returning partial delivery. Negative original costs and positive lower
 capacities are rejected by this solver without changing Stage 1 validation.
+
+## Stage 4 Usage
+
+Run the hand-derived Network Simplex cases, the SSP objective comparisons, and
+the infeasible and unsupported cases:
+
+```bash
+python examples/stage4/run_cases.py
+```
+
+Use the solver from Python:
+
+```python
+from renewable_routing.io import load_network
+from renewable_routing.network_simplex import solve_network_simplex
+
+network = load_network("examples/stage4/negative_cost_route.json")
+result = solve_network_simplex(network)
+print(result.flow, result.total_cost, result.potentials)
+# {'direct': 1, 's_m': 2, 'm_d': 2} 2 {'s': -1, 'm': 0, 'd': 1}
+```
+
+Stage 4 supports everything Stage 3 supports plus negative edge costs. It
+raises `InfeasibleFlowError` when Phase I cannot remove all artificial flow
+and rejects positive lower capacities.
 
 ## Study Materials
 
