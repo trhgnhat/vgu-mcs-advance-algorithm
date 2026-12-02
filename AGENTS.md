@@ -6,6 +6,7 @@ Read these files before changing code:
 3. The implementation specification for the stage explicitly requested by the user.
 4. .agents/skills/00_convention.md
 5. .agents/skills/01_testing_convention.md
+6. .agents/skills/02_image_generation.md when creating or updating documentation images.
 
 Inspect existing files and working-tree changes. Preserve unrelated work.
 Use Python 3.10-compatible code. Keep repository content and implementation reports in English.
@@ -31,8 +32,14 @@ This entrypoint does not replace the detailed Stage 00 and active-stage contract
   distinctions, and CLI exit codes.
 - A simple demonstration is the normal concept-rerun path. Full stage and
   regression suites remain required during implementation and handoff.
+- Add a matching SVG under `docs/images/` for every data-driven demonstration
+  whose network, flow, state transition, or result benefits from visualization.
+  Derive all labels and values from the exact fixtures and verified outcomes.
+  The image complements the runnable example and tests; it never replaces them.
 - Follow `.agents/skills/01_testing_convention.md` for detailed test selection
   and verification.
+- Follow `.agents/skills/02_image_generation.md` for diagram style,
+  accessibility, embedding, and validation.
 
 ## Standard Stage Execution
 
