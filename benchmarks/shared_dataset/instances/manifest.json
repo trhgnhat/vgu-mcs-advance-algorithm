@@ -1,0 +1,122 @@
+[
+ {
+  "name": "nonneg_xs_0",
+  "file": "nonneg_xs_0.json",
+  "family": "nonneg",
+  "size": "xs",
+  "n": 10,
+  "m": 30,
+  "seed": 127904006,
+  "total_supply": 51
+ },
+ {
+  "name": "nonneg_xs_1",
+  "file": "nonneg_xs_1.json",
+  "family": "nonneg",
+  "size": "xs",
+  "n": 10,
+  "m": 30,
+  "seed": 343043868,
+  "total_supply": 54
+ },
+ {
+  "name": "nonneg_xs_2",
+  "file": "nonneg_xs_2.json",
+  "family": "nonneg",
+  "size": "xs",
+  "n": 10,
+  "m": 30,
+  "seed": 539572182,
+  "total_supply": 37
+ },
+ {
+  "name": "nonneg_s_0",
+  "file": "nonneg_s_0.json",
+  "family": "nonneg",
+  "size": "s",
+  "n": 50,
+  "m": 200,
+  "seed": 549565454,
+  "total_supply": 269
+ },
+ {
+  "name": "nonneg_s_1",
+  "file": "nonneg_s_1.json",
+  "family": "nonneg",
+  "size": "s",
+  "n": 50,
+  "m": 200,
+  "seed": 694923749,
+  "total_supply": 251
+ },
+ {
+  "name": "nonneg_s_2",
+  "file": "nonneg_s_2.json",
+  "family": "nonneg",
+  "size": "s",
+  "n": 50,
+  "m": 200,
+  "seed": 923418596,
+  "total_supply": 198
+ },
+ {
+  "name": "nonneg_m_0",
+  "file": "nonneg_m_0.json",
+  "family": "nonneg",
+  "size": "m",
+  "n": 100,
+  "m": 500,
+  "seed": 110205473,
+  "total_supply": 475
+ },
+ {
+  "name": "nonneg_m_1",
+  "file": "nonneg_m_1.json",
+  "family": "nonneg",
+  "size": "m",
+  "n": 100,
+  "m": 500,
+  "seed": 949316402,
+  "total_supply": 573
+ },
+ {
+  "name": "nonneg_m_2",
+  "file": "nonneg_m_2.json",
+  "family": "nonneg",
+  "size": "m",
+  "n": 100,
+  "m": 500,
+  "seed": 239749960,
+  "total_supply": 550
+ },
+ {
+  "name": "nonneg_l_0",
+  "file": "nonneg_l_0.json",
+  "family": "nonneg",
+  "size": "l",
+  "n": 200,
+  "m": 1000,
+  "seed": 960791840,
+  "total_supply": 1265
+ },
+ {
+  "name": "nonneg_l_1",
+  "file": "nonneg_l_1.json",
+  "family": "nonneg",
+  "size": "l",
+  "n": 200,
+  "m": 1000,
+  "seed": 645351751,
+  "total_supply": 1126
+ },
+ {
+  "name": "nonneg_l_2",
+  "file": "nonneg_l_2.json",
+  "family": "nonneg",
+  "size": "l",
+  "n": 200,
+  "m": 1000,
+  "seed": 667313473,
+  "total_supply": 978
+ }
+]
