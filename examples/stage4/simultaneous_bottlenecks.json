@@ -1,0 +1,14 @@
+{
+  "nodes": [
+    {"id": "s", "balance": 4},
+    {"id": "a", "balance": 0},
+    {"id": "b", "balance": 0},
+    {"id": "d", "balance": -4}
+  ],
+  "edges": [
+    {"id": "s_a", "source": "s", "target": "a", "capacity": 2, "unit_cost": 1},
+    {"id": "a_d", "source": "a", "target": "d", "capacity": 2, "unit_cost": 1},
+    {"id": "s_b", "source": "s", "target": "b", "capacity": 2, "unit_cost": 1},
+    {"id": "b_d", "source": "b", "target": "d", "capacity": 2, "unit_cost": 1}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "nodes": [
+    {"id": "s", "balance": 1},
+    {"id": "d", "balance": -1}
+  ],
+  "edges": [
+    {"id": "wrong_way", "source": "d", "target": "s", "capacity": 5, "unit_cost": 1}
+  ]
+}
