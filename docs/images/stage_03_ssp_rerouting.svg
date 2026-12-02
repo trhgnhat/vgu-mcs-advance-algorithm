@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title description">
+  <title id="title">Stage 3 successive shortest path rerouting demonstration</title>
+  <desc id="description">The first shortest path assigns supply s1 to demand d1 at cost one. The second residual path assigns s2 to d1, uses the reverse arc from d1 to s1 to cancel the first assignment, and then assigns s1 to d2. The final cost is four instead of one hundred one.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d97706"/>
+    </marker>
+    <style>
+      .title { font: 700 30px system-ui, sans-serif; fill: #172033; }
+      .panel-title { font: 700 21px system-ui, sans-serif; fill: #172033; }
+      .subtitle { font: 400 14px system-ui, sans-serif; fill: #536076; }
+      .node-name { font: 700 15px system-ui, sans-serif; fill: #172033; text-anchor: middle; }
+      .node-balance { font: 500 11px system-ui, sans-serif; fill: #536076; text-anchor: middle; }
+      .edge-name { font: 700 12px system-ui, sans-serif; fill: #1e40af; text-anchor: middle; }
+      .edge-data { font: 500 11px system-ui, sans-serif; fill: #364258; text-anchor: middle; }
+      .route-label { font: 700 12px system-ui, sans-serif; fill: #b45309; text-anchor: middle; }
+      .summary { font: 700 15px system-ui, sans-serif; fill: #172033; }
+      .summary-detail { font: 400 12px system-ui, sans-serif; fill: #536076; }
+      .status-ok { font: 700 13px system-ui, sans-serif; fill: #137333; }
+      .legend { font: 500 13px system-ui, sans-serif; fill: #364258; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .card { fill: #f8fafc; stroke: #dbe3ee; stroke-width: 1.5; }
+      .label-bg { fill: #ffffff; fill-opacity: 0.94; }
+      .edge-active { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow-blue); }
+      .edge-muted { fill: none; stroke: #94a3b8; stroke-width: 2.2; marker-end: url(#arrow-muted); }
+      .edge-route { fill: none; stroke: #d97706; stroke-width: 3.5; marker-end: url(#arrow-orange); }
+      .edge-reverse { fill: none; stroke: #d97706; stroke-width: 3.5; stroke-dasharray: 8 6; marker-end: url(#arrow-orange); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="780" fill="#f4f7fb"/>
+  <text x="50" y="52" class="title">Stage 3 SSP: reverse-residual rerouting</text>
+  <text x="50" y="78" class="subtitle">All original capacities are 1. Blue is the first assignment; orange is the second shortest residual path.</text>
+
+  <rect x="40" y="105" width="540" height="570" rx="16" class="panel"/>
+  <text x="65" y="142" class="panel-title">1. First shortest path</text>
+  <text x="65" y="166" class="subtitle">SS → s1 → d1 → TT sends one unit at original cost 1.</text>
+
+  <circle cx="95" cy="320" r="36" fill="#eef2f7" stroke="#64748b" stroke-width="3"/>
+  <text x="95" y="326" class="node-name">SS</text>
+
+  <circle cx="210" cy="230" r="40" fill="#e7f6ec" stroke="#2f855a" stroke-width="3"/>
+  <text x="210" y="226" class="node-name">s1</text>
+  <text x="210" y="244" class="node-balance">balance +1</text>
+
+  <circle cx="210" cy="410" r="40" fill="#e7f6ec" stroke="#2f855a" stroke-width="3"/>
+  <text x="210" y="406" class="node-name">s2</text>
+  <text x="210" y="424" class="node-balance">balance +1</text>
+
+  <circle cx="400" cy="230" r="40" fill="#fff1e7" stroke="#c05621" stroke-width="3"/>
+  <text x="400" y="226" class="node-name">d1</text>
+  <text x="400" y="244" class="node-balance">balance −1</text>
+
+  <circle cx="400" cy="410" r="40" fill="#fff1e7" stroke="#c05621" stroke-width="3"/>
+  <text x="400" y="406" class="node-name">d2</text>
+  <text x="400" y="424" class="node-balance">balance −1</text>
+
+  <circle cx="525" cy="320" r="36" fill="#eef2f7" stroke="#64748b" stroke-width="3"/>
+  <text x="525" y="326" class="node-name">TT</text>
+
+  <path d="M123,297 L180,252" class="edge-active"/>
+  <path d="M250,230 L360,230" class="edge-active"/>
+  <path d="M430,257 L498,298" class="edge-active"/>
+  <text x="305" y="211" class="edge-name">s1_d1</text>
+  <text x="305" y="247" class="edge-data">cost 1, flow 1</text>
+
+  <path d="M123,343 L180,388" class="edge-muted"/>
+  <path d="M245,260 L365,380" class="edge-muted"/>
+  <text x="302" y="308" class="edge-name">s1_d2</text>
+  <text x="302" y="325" class="edge-data">cost 2</text>
+
+  <path d="M245,380 L365,260" class="edge-muted"/>
+  <text x="302" y="350" class="edge-name">s2_d1</text>
+  <text x="302" y="367" class="edge-data">cost 2</text>
+
+  <path d="M250,410 L360,410" class="edge-muted"/>
+  <text x="305" y="393" class="edge-name">s2_d2</text>
+  <text x="305" y="429" class="edge-data">cost 100</text>
+  <path d="M430,383 L498,342" class="edge-muted"/>
+
+  <rect x="65" y="485" width="490" height="150" rx="10" class="card"/>
+  <text x="85" y="516" class="summary">Potentials after the first Dijkstra run</text>
+  <text x="85" y="544" class="summary-detail">π(SS)=π(s1)=π(s2)=0; π(d1)=π(TT)=1; π(d2)=2.</text>
+  <text x="85" y="570" class="summary-detail">The used edge enables reverse residual arc d1 → s1.</text>
+  <text x="85" y="596" class="summary-detail">Its original cost is −1 and its reduced cost is 0.</text>
+  <text x="85" y="619" class="status-ok">Minimum cost for one delivered unit: 1</text>
+
+  <rect x="620" y="105" width="540" height="570" rx="16" class="panel"/>
+  <text x="645" y="142" class="panel-title">2. Second residual shortest path</text>
+  <text x="645" y="166" class="subtitle">SS → s2 → d1 → s1 → d2 → TT reroutes the assignment.</text>
+
+  <circle cx="675" cy="320" r="36" fill="#eef2f7" stroke="#64748b" stroke-width="3"/>
+  <text x="675" y="326" class="node-name">SS</text>
+
+  <circle cx="790" cy="230" r="40" fill="#e7f6ec" stroke="#2f855a" stroke-width="3"/>
+  <text x="790" y="226" class="node-name">s1</text>
+  <text x="790" y="244" class="node-balance">balance +1</text>
+
+  <circle cx="790" cy="410" r="40" fill="#e7f6ec" stroke="#2f855a" stroke-width="3"/>
+  <text x="790" y="406" class="node-name">s2</text>
+  <text x="790" y="424" class="node-balance">balance +1</text>
+
+  <circle cx="980" cy="230" r="40" fill="#fff1e7" stroke="#c05621" stroke-width="3"/>
+  <text x="980" y="226" class="node-name">d1</text>
+  <text x="980" y="244" class="node-balance">balance −1</text>
+
+  <circle cx="980" cy="410" r="40" fill="#fff1e7" stroke="#c05621" stroke-width="3"/>
+  <text x="980" y="406" class="node-name">d2</text>
+  <text x="980" y="424" class="node-balance">balance −1</text>
+
+  <circle cx="1105" cy="320" r="36" fill="#eef2f7" stroke="#64748b" stroke-width="3"/>
+  <text x="1105" y="326" class="node-name">TT</text>
+
+  <path d="M703,297 L760,252" class="edge-active"/>
+  <path d="M1010,257 L1078,298" class="edge-active"/>
+
+  <path d="M703,343 L760,388" class="edge-route"/>
+  <path d="M825,380 L945,260" class="edge-route"/>
+  <rect x="875" y="326" width="118" height="42" rx="6" class="label-bg"/>
+  <text x="934" y="343" class="route-label">s2_d1 +1</text>
+  <text x="934" y="359" class="edge-data">cost 2, reduced 1</text>
+
+  <path d="M945,205 C900,170 870,170 825,205" class="edge-reverse"/>
+  <rect x="795" y="174" width="180" height="25" rx="6" class="label-bg"/>
+  <text x="885" y="191" class="route-label">reverse −1 / reduced 0</text>
+
+  <path d="M825,260 L945,380" class="edge-route"/>
+  <rect x="785" y="285" width="118" height="42" rx="6" class="label-bg"/>
+  <text x="844" y="302" class="route-label">s1_d2 +1</text>
+  <text x="844" y="318" class="edge-data">cost 2, reduced 0</text>
+
+  <path d="M1010,383 L1078,342" class="edge-route"/>
+  <path d="M830,230 L940,230" class="edge-muted"/>
+  <path d="M830,410 L940,410" class="edge-muted"/>
+
+  <rect x="645" y="485" width="490" height="150" rx="10" fill="#edf7ef" stroke="#b8dbc1"/>
+  <text x="665" y="516" class="summary">Final original-edge assignment</text>
+  <text x="665" y="544" class="summary-detail">s1_d1=0, s1_d2=1, s2_d1=1, s2_d2=0.</text>
+  <text x="665" y="570" class="summary-detail">Residual path cost: 2 − 1 + 2 = 3; reduced cost: 2.</text>
+  <text x="665" y="596" class="summary-detail">Final cost: 1 + 3 = 4, equivalent to 2 + 2.</text>
+  <text x="665" y="619" class="status-ok">Without cancellation: 1 + 100 = 101</text>
+
+  <line x1="50" y1="724" x2="92" y2="724" class="edge-active"/>
+  <text x="105" y="729" class="legend">first assignment retained</text>
+  <line x1="325" y1="724" x2="367" y2="724" class="edge-route"/>
+  <text x="380" y="729" class="legend">second residual path</text>
+  <line x1="620" y1="724" x2="662" y2="724" class="edge-reverse"/>
+  <text x="675" y="729" class="legend">reverse arc cancels earlier original flow</text>
+</svg>
