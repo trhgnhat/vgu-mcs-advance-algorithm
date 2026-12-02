@@ -25,8 +25,9 @@ Paper 1's step) and records a traceable cost decrease per cycle. The project sco
 | 01 | [Problem Definition and Validation](docs/stage_01_problem_definition.md) | ✅ Finished | Nhat Truong |
 | 02 | [Maximum-Flow Foundations](docs/stage_02_maximum_flow_foundations.md) ([proof notes](docs/stage_02_proof_notes.md)) | ✅ Finished | Nhat Truong |
 | 03 | [First Classical Minimum-Cost-Flow Solver (Successive Shortest Paths)](docs/stage_03_successive_shortest_paths.md) | ✅ Finished | Nhat Truong |
-| 04 | [Second Classical Minimum-Cost-Flow Solver (Network Simplex)](docs/stage_04_network_simplex.md) | ✅ Implemented | — |
-| 05 | [Simplified Minimum-Ratio-Cycle Method (Cycle Canceling)](docs/stage_05_min_ratio_cycle_canceling.md) | ✅ Implemented | — |
+| 04 | [Second Classical Minimum-Cost-Flow Solver (Network Simplex)](docs/stage_04_network_simplex.md) | ✅ Implemented | Thang Nguyen |
+| 05 | [Simplified Minimum-Ratio-Cycle Method (Cycle Canceling)](docs/stage_05_min_ratio_cycle_canceling.md) | ✅ Implemented | Thang Nguyen |
+| 05.5 | [Shared Dataset and Interim Cross-Stage Benchmark](benchmarks/shared_dataset/README.md) | ✅ Implemented (interim, ahead of Stage 07) | Thang Nguyen |
 | 06 | Paper 1 Proof Outline and Engine Checkpoint | (pending) | — |
 | 07 | Solver Benchmarking and Scaling | (pending) | — |
 | 08 | GIS Data and Regional Microgrid Model | (pending) | — |
@@ -34,6 +35,10 @@ Paper 1's step) and records a traceable cost decrease per cycle. The project sco
 | 10 | Geospatial Representation and Demand/Capacity Estimation | (pending) | — |
 | 11 | Integrated Optimizer and Outage Rerouting | (pending) | — |
 | 12 | Technical Paper, Reproducibility, and Defense Preparation | (pending) | — |
+
+Stage 05.5 is an interim benchmark: one seeded set of 12 nonnegative-cost
+instances that every implemented solver reads, so stages can be compared on
+the same data before the full Stage 07 study.
 
 Stages 06-12 are roadmap targets, not approved implementation contracts. Define
 and review each stage specification before implementation. The detailed roadmap
