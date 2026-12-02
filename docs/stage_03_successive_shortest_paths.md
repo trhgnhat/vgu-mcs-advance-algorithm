@@ -174,6 +174,12 @@ s1 -> d1: cost 1       s1 -> d2: cost 2
 s2 -> d1: cost 2       s2 -> d2: cost 100
 ```
 
+The diagram traces both SSP augmentations. Blue shows the first assignment;
+orange shows the second residual shortest path; the dashed orange arc cancels
+flow on original edge `s1_d1`. Auxiliary `SS` and `TT` edges have cost zero.
+
+![Stage 3 SSP reverse-residual rerouting demonstration](images/stage_03_ssp_rerouting.svg)
+
 All original capacities are one. The first shortest path sends one unit through
 `s1 -> d1`. Its reverse residual arc `d1 -> s1` then has cost `-1`.
 
