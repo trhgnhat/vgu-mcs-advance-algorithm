@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {"id": "s", "balance": 1},
+    {"id": "a", "balance": 0},
+    {"id": "b1", "balance": 0},
+    {"id": "b2", "balance": 0},
+    {"id": "d", "balance": -1}
+  ],
+  "edges": [
+    {"id": "direct", "source": "s", "target": "d", "capacity": 1, "unit_cost": 10},
+    {"id": "s_a", "source": "s", "target": "a", "capacity": 1, "unit_cost": 4},
+    {"id": "a_d", "source": "a", "target": "d", "capacity": 1, "unit_cost": 4},
+    {"id": "s_b1", "source": "s", "target": "b1", "capacity": 1, "unit_cost": 1},
+    {"id": "b1_b2", "source": "b1", "target": "b2", "capacity": 1, "unit_cost": 1},
+    {"id": "b2_d", "source": "b2", "target": "d", "capacity": 1, "unit_cost": 1}
+  ]
+}
