@@ -422,16 +422,12 @@ Save the following as `examples/stage2/rerouting.json`. Topology and unit capaci
 }
 ```
 
-```text
-Original network; all capacities are 1:
+The diagram below traces the exact DFS rerouting fixture. Blue edges carry the
+first unit of flow. The orange second path uses the dashed reverse residual arc
+`b -> a` to cancel the earlier flow on original edge `ab`; it does not create a
+new original edge.
 
-s -----> a -----> t
-|        |
-|        v
-+------> b -----> t
-
-Both occurrences of t in this drawing denote the same node.
-```
+![Stage 2 reverse-residual rerouting demonstration](images/stage_02_residual_rerouting.svg)
 
 Manual trace under the specified DFS ordering:
 

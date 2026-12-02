@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+  <title id="title">Stage 2 residual rerouting demonstration</title>
+  <desc id="description">The first depth-first augmentation sends one unit from s through a and b to t. The second augmentation uses the reverse residual arc from b to a, cancels flow on edge ab, and produces a maximum flow of two with cut capacity two.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d97706"/>
+    </marker>
+    <style>
+      .title { font: 700 30px system-ui, sans-serif; fill: #172033; }
+      .panel-title { font: 700 21px system-ui, sans-serif; fill: #172033; }
+      .subtitle { font: 400 14px system-ui, sans-serif; fill: #536076; }
+      .node-name { font: 700 17px system-ui, sans-serif; fill: #172033; text-anchor: middle; }
+      .edge-name { font: 700 13px system-ui, sans-serif; fill: #1e40af; text-anchor: middle; }
+      .edge-data { font: 500 12px system-ui, sans-serif; fill: #364258; text-anchor: middle; }
+      .reverse-label { font: 700 12px system-ui, sans-serif; fill: #b45309; text-anchor: middle; }
+      .summary { font: 700 15px system-ui, sans-serif; fill: #172033; }
+      .summary-detail { font: 400 13px system-ui, sans-serif; fill: #536076; }
+      .legend { font: 500 13px system-ui, sans-serif; fill: #364258; }
+      .cut-label { font: 700 12px system-ui, sans-serif; fill: #137333; text-anchor: middle; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .card { fill: #f8fafc; stroke: #dbe3ee; stroke-width: 1.5; }
+      .edge-active { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow-blue); }
+      .edge-muted { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow-muted); }
+      .edge-reroute { fill: none; stroke: #d97706; stroke-width: 3.5; marker-end: url(#arrow-orange); }
+      .edge-reverse { fill: none; stroke: #d97706; stroke-width: 3.5; stroke-dasharray: 8 6; marker-end: url(#arrow-orange); }
+      .cut { stroke: #2f855a; stroke-width: 2.5; stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f4f7fb"/>
+  <text x="50" y="52" class="title">Stage 2 residual rerouting</text>
+  <text x="50" y="78" class="subtitle">All original capacities are 1. Blue shows existing flow; orange shows the second residual augmentation.</text>
+
+  <rect x="40" y="105" width="540" height="535" rx="16" class="panel"/>
+  <text x="65" y="142" class="panel-title">1. First DFS augmentation</text>
+  <text x="65" y="166" class="subtitle">Selected path: sa forward → ab forward → bt forward</text>
+
+  <circle cx="120" cy="300" r="44" fill="#e7f6ec" stroke="#2f855a" stroke-width="3"/>
+  <text x="120" y="306" class="node-name">s</text>
+  <circle cx="300" cy="220" r="44" fill="#eaf2ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="300" y="226" class="node-name">a</text>
+  <circle cx="300" cy="380" r="44" fill="#eaf2ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="300" y="386" class="node-name">b</text>
+  <circle cx="500" cy="300" r="44" fill="#fff1e7" stroke="#c05621" stroke-width="3"/>
+  <text x="500" y="306" class="node-name">t</text>
+
+  <path d="M160,281 L260,239" class="edge-active"/>
+  <text x="204" y="235" class="edge-name">sa</text>
+  <text x="204" y="252" class="edge-data">flow 1 / cap 1</text>
+
+  <path d="M300,264 L300,336" class="edge-active"/>
+  <text x="338" y="295" class="edge-name">ab</text>
+  <text x="348" y="313" class="edge-data">flow 1 / cap 1</text>
+
+  <path d="M340,364 L460,316" class="edge-active"/>
+  <text x="406" y="355" class="edge-name">bt</text>
+  <text x="410" y="374" class="edge-data">flow 1 / cap 1</text>
+
+  <path d="M160,319 L260,361" class="edge-muted"/>
+  <text x="204" y="354" class="edge-name">sb</text>
+  <text x="204" y="372" class="edge-data">flow 0 / cap 1</text>
+
+  <path d="M340,236 L460,284" class="edge-muted"/>
+  <text x="406" y="246" class="edge-name">at</text>
+  <text x="410" y="264" class="edge-data">flow 0 / cap 1</text>
+
+  <rect x="65" y="470" width="490" height="125" rx="10" class="card"/>
+  <text x="85" y="502" class="summary">Current flow value: 1</text>
+  <text x="85" y="529" class="summary-detail">Forward-only search is stuck because bt is saturated.</text>
+  <text x="85" y="555" class="summary-detail">Residual arc b → a has capacity 1 and can undo ab.</text>
+  <text x="85" y="579" class="summary-detail">This cancellation enables the second unit of flow.</text>
+
+  <rect x="620" y="105" width="540" height="535" rx="16" class="panel"/>
+  <text x="645" y="142" class="panel-title">2. Reverse residual rerouting</text>
+  <text x="645" y="166" class="subtitle">Selected path: sb forward → ab reverse → at forward</text>
+
+  <circle cx="700" cy="300" r="44" fill="#e7f6ec" stroke="#2f855a" stroke-width="3"/>
+  <text x="700" y="306" class="node-name">s</text>
+  <circle cx="880" cy="220" r="44" fill="#eaf2ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="880" y="226" class="node-name">a</text>
+  <circle cx="880" cy="380" r="44" fill="#eaf2ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="880" y="386" class="node-name">b</text>
+  <circle cx="1080" cy="300" r="44" fill="#fff1e7" stroke="#c05621" stroke-width="3"/>
+  <text x="1080" y="306" class="node-name">t</text>
+
+  <line x1="785" y1="180" x2="785" y2="430" class="cut"/>
+  <text x="785" y="450" class="cut-label">cut {s} | {a, b, t}</text>
+
+  <path d="M740,281 L840,239" class="edge-active"/>
+  <text x="815" y="226" class="edge-name">sa</text>
+  <text x="815" y="244" class="edge-data">final 1 / 1</text>
+
+  <path d="M920,364 L1040,316" class="edge-active"/>
+  <text x="990" y="355" class="edge-name">bt</text>
+  <text x="994" y="374" class="edge-data">final 1 / 1</text>
+
+  <path d="M740,319 L840,361" class="edge-reroute"/>
+  <text x="815" y="354" class="reverse-label">sb forward</text>
+  <text x="815" y="372" class="edge-data">final 1 / 1</text>
+
+  <path d="M920,236 L1040,284" class="edge-reroute"/>
+  <text x="990" y="226" class="reverse-label">at forward</text>
+  <text x="994" y="244" class="edge-data">final 1 / 1</text>
+
+  <path d="M905,344 C950,315 950,285 905,256" class="edge-reverse"/>
+  <text x="968" y="294" class="reverse-label">ab reverse</text>
+  <text x="968" y="313" class="edge-data">cancel 1</text>
+
+  <path d="M880,264 L880,336" class="edge-muted"/>
+  <text x="842" y="295" class="edge-name">ab</text>
+  <text x="832" y="313" class="edge-data">final 0 / 1</text>
+
+  <rect x="645" y="470" width="490" height="125" rx="10" fill="#edf7ef" stroke="#b8dbc1"/>
+  <text x="665" y="502" class="summary">Verified maximum flow: 2</text>
+  <text x="665" y="529" class="summary-detail">Final flow: sa=1, sb=1, ab=0, at=1, bt=1.</text>
+  <text x="665" y="555" class="summary-detail">Source-side cut {s} has capacity 1 + 1 = 2.</text>
+  <text x="665" y="579" class="summary-detail">Flow value equals cut capacity, certifying optimality.</text>
+
+  <line x1="50" y1="675" x2="92" y2="675" class="edge-active"/>
+  <text x="105" y="680" class="legend">existing/final flow</text>
+  <line x1="285" y1="675" x2="327" y2="675" class="edge-reroute"/>
+  <text x="340" y="680" class="legend">second augmentation</text>
+  <line x1="555" y1="675" x2="597" y2="675" class="edge-reverse"/>
+  <text x="610" y="680" class="legend">reverse residual cancellation</text>
+</svg>
