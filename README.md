@@ -30,7 +30,7 @@ Paper 1's step) and records a traceable cost decrease per cycle. The project sco
 | 05.5 | [Shared Dataset and Interim Cross-Stage Benchmark](benchmarks/shared_dataset/README.md) | ✅ Implemented (interim, ahead of Stage 07) | Thang Nguyen |
 | 06 | Paper 1 Proof Outline and Engine Checkpoint | (pending) | — |
 | 07 | Solver Benchmarking and Scaling | (pending) | — |
-| 08 | GIS Data and Regional Microgrid Model | (pending) | — |
+| 08 | GIS Data and Regional Microgrid Model | (Implemented) | — |
 | 09 | PostGIS Spatial Indexing and Baseline Comparison | (pending) | — |
 | 10 | Geospatial Representation and Demand/Capacity Estimation | (pending) | — |
 | 11 | Integrated Optimizer and Outage Rerouting | (pending) | — |
